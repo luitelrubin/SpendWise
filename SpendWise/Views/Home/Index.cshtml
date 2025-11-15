@@ -1,0 +1,42 @@
+﻿@model IEnumerable<SpendWise.Models.Expense>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">SpendWise</h1>
+    <h3 class="display-7">Expenses tracking simplified!</h3>
+    <p> Here's the breakdown of your expenses so far.</p>
+</div>
+
+
+<div class="container" style="max-width:400px; max-height:400px">
+    <canvas id="myChart" class="d-flex justify-content-start">
+    </canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('myChart');
+    fetch('/Expenses/GetChart')
+        .then(response => response.json())
+        .then(data => {
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: data.map(d => d.category),
+                    datasets: [{
+                        label: 'Amount spent',
+                        data: data.map(d => d.total),
+                        borderWidth: 1
+                    }]
+                },
+                @* options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                } *@
+            })
+        });
+</script>

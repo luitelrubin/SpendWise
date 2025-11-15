@@ -1,0 +1,39 @@
+@model IEnumerable<SpendWise.Models.Expense>
+
+<h2>My expenses</h2>
+<div class="container">
+    <table class="table table-bordered">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var record in Model)
+            {
+                <tr>
+                    <td>@record.Id</td>
+                    <td>@record.Description</td>
+                    <td>Rs. @record.Amount</td>
+                    <td>@record.Category</td>
+                    <td>@record.Date.ToString(format: "dd-MM-yyyy")</td>
+                    <td>
+                        <a asp-action="Update" asp-route-id="@record.Id">Edit</a> |
+                        <a asp-action="Delete" asp-route-id="@record.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+            <tr>
+                <td></td>
+                <td colspan="4">Total</td>
+                <td>Rs. @Model.Sum(s => s.Amount)</td>
+            </tr>
+        </tbody>
+    </table>
+    <a class="btn btn-primary" asp-action="Create">Add new</a>
+</div>
